@@ -1,0 +1,7 @@
+flask
+flask-cors
+opencv-python
+numpy
+stable-baselines3
+pandas
+torch

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automated Traffic Control</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md fixed top-0 w-full z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <h1 class="text-xl sm:text-2xl font-bold text-gray-800">AI Traffic Control</h1>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='/'" class="text-gray-600 hover:text-gray-800 transition">
+                        <span class="hidden sm:inline">Home</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:hidden" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                        </svg>
+                    </button>
+                    <button onclick="logout()" class="text-red-500 hover:text-red-600 transition">
+                        <span class="hidden sm:inline">Logout</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:hidden" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V4a1 1 0 00-1-1H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 pt-20 pb-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8">
+                <!-- Mode Selection -->
+                <div class="flex justify-center gap-4 mb-8">
+                    <button id="cameraBtn" class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                        Camera Mode
+                    </button>
+                    <button id="videoBtn" class="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                        Video Mode
+                    </button>
+                </div>
+
+                <!-- Camera Section -->
+                <div id="cameraSection" class="hidden">
+                    <div class="flex flex-col items-center gap-4">
+                        <video id="video" width="640" height="480" autoplay class="rounded-lg shadow-lg"></video>
+                        <button id="startCamera" class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                            Start Camera
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Upload Section -->
+                <div id="videoSection" class="hidden">
+                    <form id="videoUploadForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- North Camera -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">North Camera</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col w-full h-32 border-4 border-dashed rounded-lg hover:bg-gray-50 hover:border-blue-300 transition cursor-pointer">
+                                        <div class="flex flex-col items-center justify-center pt-7">
+                                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                            </svg>
+                                            <p class="pt-1 text-sm tracking-wider text-gray-400">Upload video</p>
+                                        </div>
+                                        <input type="file" name="north" accept="video/*" class="opacity-0" />
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- South Camera -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">South Camera</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col w-full h-32 border-4 border-dashed rounded-lg hover:bg-gray-50 hover:border-blue-300 transition cursor-pointer">
+                                        <div class="flex flex-col items-center justify-center pt-7">
+                                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                            </svg>
+                                            <p class="pt-1 text-sm tracking-wider text-gray-400">Upload video</p>
+                                        </div>
+                                        <input type="file" name="south" accept="video/*" class="opacity-0" />
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- East Camera -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">East Camera</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col w-full h-32 border-4 border-dashed rounded-lg hover:bg-gray-50 hover:border-blue-300 transition cursor-pointer">
+                                        <div class="flex flex-col items-center justify-center pt-7">
+                                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                            </svg>
+                                            <p class="pt-1 text-sm tracking-wider text-gray-400">Upload video</p>
+                                        </div>
+                                        <input type="file" name="east" accept="video/*" class="opacity-0" />
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- West Camera -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700">West Camera</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col w-full h-32 border-4 border-dashed rounded-lg hover:bg-gray-50 hover:border-blue-300 transition cursor-pointer">
+                                        <div class="flex flex-col items-center justify-center pt-7">
+                                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                            </svg>
+                                            <p class="pt-1 text-sm tracking-wider text-gray-400">Upload video</p>
+                                        </div>
+                                        <input type="file" name="west" accept="video/*" class="opacity-0" />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <button type="submit" class="px-8 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                                Process Videos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Status and Visualization -->
+                <div class="mt-8 space-y-6">
+                    <div id="status" class="p-4 bg-gray-50 rounded-lg text-gray-700 text-center">
+                        Select a mode to begin vehicle detection
+                    </div>
+                    
+                    <!-- Enhanced Visualization Section -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h2 class="text-xl font-bold mb-4 text-gray-800">Traffic Analysis Dashboard</h2>
+                        <div id="visualization" class="w-full">
+                            <!-- D3.js visualizations will be rendered here in a grid -->
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h3 class="text-sm font-medium text-gray-500">Total Vehicles</h3>
+                            <p class="text-2xl font-bold text-blue-600" id="totalVehicles">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h3 class="text-sm font-medium text-gray-500">Average Wait Time</h3>
+                            <p class="text-2xl font-bold text-green-600" id="avgWaitTime">0s</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h3 class="text-sm font-medium text-gray-500">Traffic Density</h3>
+                            <p class="text-2xl font-bold text-orange-600" id="trafficDensity">0%</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <h3 class="text-sm font-medium text-gray-500">Processing Status</h3>
+                            <p class="text-2xl font-bold text-purple-600" id="processingStatus">Idle</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script>
+    <script src="ai.js"></script>
+</body>
+</html>
